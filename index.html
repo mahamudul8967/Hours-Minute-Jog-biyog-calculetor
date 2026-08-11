@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ঘণ্টা ও মিনিট ক্যালকুলেটর - FKL</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .calculator-container {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 500px;
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: 600;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+        .row {
+            display: flex;
+            gap: 10px;
+        }
+        .col {
+            flex: 1;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        .result-box {
+            margin-top: 25px;
+            padding: 15px;
+            background: #e9ecef;
+            border-radius: 6px;
+            text-align: center;
+        }
+        .result-box h3 {
+            color: #333;
+            margin-bottom: 8px;
+        }
+        .result-value {
+            font-size: 20px;
+            font-weight: bold;
+            color: #007bff;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator-container">
+    <h2>⏱️ ঘণ্টা ও মিনিট ক্যালকুলেটর</h2>
+    
+    <div class="form-group">
+        <label for="operation">অপারেশন নির্বাচন করুন:</label>
+        <select id="operation">
+            <option value="subtract">বিয়োগ (-)</option>
+            <option value="add">যোগ (+)</option>
+        </select>
+    </div>
+
+    <hr style="margin: 20px 0; border: 0; border-top: 1px solid #ddd;">
+
+    <h3>প্রথম সময়</h3>
+    <div class="row form-group">
+        <div class="col">
+            <label for="h1">ঘণ্টা</label>
+            <input type="number" id="h1" value="456055">
+        </div>
+        <div class="col">
+            <label for="m1">মিনিট (0-59)</label>
+            <input type="number" id="m1" value="38" min="0" max="59">
+        </div>
+    </div>
+
+    <h3>দ্বিতীয় সময়</h3>
+    <div class="row form-group">
+        <div class="col">
+            <label for="h2">ঘণ্টা</label>
+            <input type="number" id="h2" value="242413">
+        </div>
+        <div class="col">
+            <label for="m2">মিনিট (0-59)</label>
+            <input type="number" id="m2" value="48" min="0" max="59">
+        </div>
+    </div>
+
+    <button onclick="calculateTime()">হিসাব করুন</button>
+
+    <div class="result-box" id="resultBox" style="display: none;">
+        <h3>ফলাফল:</h3>
+        <div class="result-value" id="finalResult"></div>
+    </div>
+</div>
+
+<script>
+    function calculateTime() {
+        let h1 = parseInt(document.getElementById('h1').value) || 0;
+        let m1 = parseInt(document.getElementById('m1').value) || 0;
+        let h2 = parseInt(document.getElementById('h2').value) || 0;
+        let m2 = parseInt(document.getElementById('m2').value) || 0;
+        let operation = document.getElementById('operation').value;
+
+        let totalM1 = (h1 * 60) + m1;
+        let totalM2 = (h2 * 60) + m2;
+        let resultTotalM = 0;
+
+        if (operation === 'add') {
+            resultTotalM = totalM1 + totalM2;
+        } else {
+            resultTotalM = totalM1 - totalM2;
+            if (resultTotalM < 0) {
+                alert("প্রথম সময়টি দ্বিতীয় সময় অপেক্ষা ছোট হওয়ায় ঋণাত্মক ফল এসেছে।");
+                resultTotalM = Math.abs(resultTotalM);
+            }
+        }
+
+        let resH = Math.floor(resultTotalM / 60);
+        let resM = resultTotalM % 60;
+
+        let formattedH = resH.toLocaleString();
+        let formattedM = resM < 10 ? '0' + resM : resM;
+
+        let resultDiv = document.getElementById('resultBox');
+        let finalResultText = document.getElementById('finalResult');
+
+        resultDiv.style.display = 'block';
+        finalResultText.innerHTML = `${formattedH} ঘণ্টা ${resM} মিনিট <br><span style="font-size: 14px; color: #555;">(দশমিক ফরম্যাট: ${resH}.${formattedM})</span>`;
+    }
+</script>
+
+</body>
+</html>
